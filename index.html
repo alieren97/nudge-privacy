@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nudge: Aydınlatma metni / Privacy notice</title>
+<title>Nudge: Aydınlatma metni</title>
+<script>
+// Open the English page for non-Turkish browsers, unless the reader picked Turkish (?lang=tr).
+if (!/[?&]lang=tr/.test(location.search) && !(navigator.language || "").toLowerCase().startsWith("tr")) location.replace("en/");
+</script>
 <style>
 :root{color-scheme:light dark;--fg:#1d2420;--muted:#55605a;--line:#d9dfdb;--bg:#fbfcfb;--accent:#1f6b52}
 @media (prefers-color-scheme:dark){:root{--fg:#e6ebe8;--muted:#a5b0aa;--line:#34403a;--bg:#121614;--accent:#7fd1b2}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 4rem}
-nav{display:flex;gap:1rem;font-size:.95rem;margin-bottom:1.5rem}
+nav{display:flex;justify-content:flex-end;font-size:.95rem;margin-bottom:1rem}
 a{color:var(--accent)}
 h1{font-size:1.75rem;line-height:1.25;margin:0 0 .25rem}
 h2{font-size:1.15rem;margin:2rem 0 .5rem}
@@ -18,13 +22,11 @@ h3{font-size:1.05rem;margin:1.75rem 0 .4rem}
 table{border-collapse:collapse;width:100%;font-size:.95rem;margin:.5rem 0}
 th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600}
-section+section{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <main>
-<nav><a href="#tr" lang="tr">Türkçe</a><a href="#en" lang="en">English</a></nav>
-<section id="tr" lang="tr">
+<nav><a href="en/" lang="en" hreflang="en">English</a></nav>
 <h1>Nudge aydınlatma metni ve gizlilik politikası</h1>
 <p>Son güncelleme: 5 Aralık 2026</p>
 <p><strong>Veri sorumlusu:</strong> Ali Eren Gedikoğlu, <a href="mailto:alierensh3@gmail.com">alierensh3@gmail.com</a></p>
@@ -79,55 +81,6 @@ section+section{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line
 <h3>10. Haklarınız (KVKK m.11)</h3>
 <p>Verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, amacını ve aktarıldığı tarafları öğrenme, düzeltme, silme veya yok etme isteme, bu işlemlerin aktarılan taraflara bildirilmesini isteme, otomatik analiz sonucu aleyhinize çıkan sonuca itiraz etme ve zararın giderilmesini isteme haklarına sahipsiniz. Başvuru: <a href="mailto:alierensh3@gmail.com.">alierensh3@gmail.com.</a> Başvurunuz en geç 30 gün içinde yanıtlanır. Yanıttan memnun kalmazsanız Kişisel Verileri Koruma Kurulu'na şikâyet edebilirsiniz.</p>
 <p>Rızanızı istediğiniz zaman hesabınızı silerek geri çekebilirsiniz.</p>
-</section>
-<section id="en" lang="en">
-<h1>Nudge privacy notice</h1>
-<p>Last updated: 5 December 2026</p>
-<p><strong>Data controller:</strong> Ali Eren Gedikoğlu, <a href="mailto:alierensh3@gmail.com">alierensh3@gmail.com</a></p>
-<p><strong>Nudge does not give medical advice.</strong> It never suggests or calculates a dose; it reminds you of what you enter.</p>
-<h3>1. Using Nudge without an account</h3>
-<p>Your medication, water and settings stay on your phone and are not sent to our server.</p>
-<h3>2. Data we process if you sign in and consent</h3>
-<ul>
-<li><strong>Identity and contact:</strong> email address, a random account id, your display name if you enter one.</li>
-<li><strong>Health data:</strong> medication names, the dose text you type, medication shape, times, taken / skipped / snoozed records, water goal, cup size and water logs, past schedules.</li>
-<li><strong>Consent record:</strong> the version of the text you agreed to, when, in which language and with which app version.</li>
-<li><strong>Settings:</strong> time zone, wake and sleep times, focus, Easy mode, pauses.</li>
-<li><strong>Care partner:</strong> pairing, invite code, sharing and alert choices, whether you allowed your partner to set things up for you, and who last changed a medication or water setting.</li>
-<li><strong>Notifications:</strong> the push token, a random id of your app installation, the platform.</li>
-</ul>
-<h3>3. Purpose and legal basis</h3>
-<p>We use the data only for backup, use on another phone, the sharing you choose, setup by your care partner if you allow it, and notifications. Health data is a special category and is processed on your <strong>explicit consent</strong>. Email and account data are needed to provide the service. Data is collected electronically through the app.</p>
-<h3>4. What your care partner sees</h3>
-<p>Only if you accept the pairing and turn sharing on:</p>
-<ul>
-<li>your display name, time zone, whether you are paused and until when,</li>
-<li>the times and <strong>today's</strong> records of the medications you share,</li>
-<li><strong>today's</strong> total and last log time of the water you share.</li>
-</ul>
-<p>Medication names are <strong>hidden</strong> unless you choose to show them. Dose text, cup size and water goal are not shown unless you give the setup permission below. You can end the pairing at any time; access stops immediately.</p>
-<p><strong>Setup permission (off by default).</strong> If you let a care partner set things up for you, on the setup screens that person sees <strong>all your medication names, including hidden ones, dose texts and times</strong>, your water goal and cup size. They can add, change and remove medications and set up the water reminder. They cannot change what you took or drank, your pauses, your settings or your sharing choices. This information is not stored on their phone. You can turn the permission off at any time; if your phone is offline, it takes effect once it connects.</p>
-<h3>5. Notifications</h3>
-<p>An alert to your care partner carries only a display name, a time or a count and, if you chose to show it and there is a single medication, its name. Never a dose. When a care partner with the setup permission changes something, you get a notification carrying only their display name; it arrives even while you are paused. A push token is created only after you sign in and consent.</p>
-<h3>6. Service providers and transfers</h3>
-<p>We do not sell your data or use it for advertising. These providers process data for us: <strong>Supabase</strong> (server and database, located in Ireland, European Union), <strong>Google Firebase Cloud Messaging</strong> (notification delivery), <strong>Apple Push Notification service</strong> (iPhone notifications) and <strong>Google Gmail</strong> (sign-in code email). Their servers may be outside Türkiye, so your data <strong>is transferred abroad</strong>. We disclose data to authorities only where the law requires it.</p>
-<h3>7. Retention</h3>
-<table><thead><tr><th>Data</th><th>Kept</th></tr></thead><tbody>
-<tr><td>Account and health data, pauses</td><td>Until you delete your account. A record you delete in the app may be kept, marked as deleted, until then</td></tr>
-<tr><td>Notification queue</td><td>24 hours after its last change (nudge records 48 hours)</td></tr>
-<tr><td>Push token</td><td>Deleted on sign-out, on account deletion, or after 60 days without renewal</td></tr>
-<tr><td>Ended, cancelled or expired pairings and invites</td><td>Deleted</td></tr>
-<tr><td>Server logs</td><td>7 days</td></tr>
-<tr><td>Backups</td><td>7 days</td></tr>
-<tr><td>Sign-in code emails (in the sending mailbox)</td><td>At most 30 days</td></tr>
-</tbody></table>
-<h3>8. Deleting your account</h3>
-<p>Delete it in Settings. Your data in the database is deleted immediately and permanently. Setup changes you made for a care partner stay as their data, with the link to you removed. Traces in server logs, backups and the email provider's delivery records expire after the periods above.</p>
-<h3>9. What we do not collect</h3>
-<p>No analytics, crash reporting, advertising or advertising id. No location, contacts, camera or microphone data.</p>
-<h3>10. Your rights</h3>
-<p>You may ask whether and how your data is processed, with whom it is shared, have it corrected or erased, object to a result of automated analysis and claim damages. Contact <a href="mailto:alierensh3@gmail.com">alierensh3@gmail.com</a>; we answer within 30 days. You may complain to the Turkish Personal Data Protection Board. You can withdraw consent at any time by deleting your account.</p>
-</section>
 </main>
 </body>
 </html>
